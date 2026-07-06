@@ -1,0 +1,64 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: assistflow-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/assistflow?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    date-format: yyyy-MM-dd'T'HH:mm:ss'Z'
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+app:
+  jwt:
+    secret: d2ViLXNlY3JldC1rZXktZm9yLWFzc2lzdGZsb3ctYWktcHJvZHVjdGlvbi1taW5pbXVtLTUxMi1iaXRzLWxvbmc=
+    expiration-ms: 86400000
+    refresh-expiration-ms: 2592000000
+
+  tenant:
+    header: X-Tenant-ID
+
+  ai:
+    default-provider: openai
+    openai:
+      model: gpt-4
+      max-tokens: 2000
+      temperature: 0.7
+    claude:
+      model: claude-3-opus-20240229
+      max-tokens: 2000
+      temperature: 0.7
+    groq:
+      model: llama3-70b-8192
+      max-tokens: 2000
+      temperature: 0.7
+
+logging:
+  level:
+    com.assistflow: DEBUG
+    org.springframework.security: INFO
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
